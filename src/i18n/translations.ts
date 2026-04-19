@@ -6,7 +6,7 @@ export const translations = {
     community: { es: "Comunidad", en: "Community" },
   },
   hero: {
-    badge: { es: "🚀 Bienvenidos al club", en: "🚀 Welcome to the club" },
+    badge: { es: "Bienvenido al club", en: "Welcome to the club" },
     titleLine1: { es: "Menos BlaBlaBla.", en: "Less BlaBlaBla." },
     titleLine2: { es: "Más ejecución.", en: "More execution." },
     description: {
@@ -14,8 +14,8 @@ export const translations = {
       en: "In Kernels you'll find co-founders, launch projects, events and connect with people who are building cool shit. No fluff.",
     },
     socialProof: {
-      es: "Builders que ya están dentro",
-      en: "Builders already inside",
+      es: "La mejor comunidad de builders en latinoamérica",
+      en: "The best community of builders in Latin America",
     },
   },
   features: {

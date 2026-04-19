@@ -55,44 +55,76 @@ interface TeamCardProps {
 }
 
 function TeamCard({ name, role, bio, linkedin, index }: TeamCardProps) {
-  const initials = name
-    .split(" ")
-    .map((w) => w[0])
-    .join("");
+  const username = name.split(" ")[0].toLowerCase();
 
   return (
     <a
       href={linkedin}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex flex-col gap-5 rounded-2xl border border-card-border bg-card-bg p-8 transition-all duration-300 hover:border-yellow-pastel/40 hover:-translate-y-1"
+      className="group flex flex-col rounded-xl border border-card-border/50 bg-[#0d1117] shadow-xl overflow-hidden transition-all duration-300 hover:border-yellow-pastel/30 hover:-translate-y-1 hover:shadow-yellow-pastel/10 hover:shadow-2xl"
       style={{ animationDelay: `${index * 120}ms` }}
     >
-      <div className="flex items-center gap-4">
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-yellow-pastel/10 text-xl font-extrabold text-yellow-pastel transition-transform duration-300 group-hover:scale-110">
-          {initials}
+      {/* OS Header */}
+      <div className="flex items-center justify-between px-4 py-3 bg-[#161b22] border-b border-card-border/50">
+        <div className="flex items-center gap-2">
+          <div className="h-3 w-3 rounded-full bg-[#FF5F56] border border-[#E0443E]" />
+          <div className="h-3 w-3 rounded-full bg-[#FFBD2E] border border-[#DEA123]" />
+          <div className="h-3 w-3 rounded-full bg-[#27C93F] border border-[#1AAB29]" />
         </div>
-        <div>
-          <h3 className="text-lg font-extrabold text-coffee-rich">{name}</h3>
-          <p className="text-sm font-semibold text-yellow-pastel">{role}</p>
+        <div className="flex-1 text-center text-[12px] font-mono leading-none text-coffee-warm/70">
+          zsh — {username}@kernels
+        </div>
+        <div className="flex items-center opacity-40 group-hover:opacity-100 group-hover:text-yellow-pastel transition-all">
+          <LinkedInIcon size={14} />
         </div>
       </div>
 
-      <p className="text-sm leading-relaxed text-coffee-warm">{bio}</p>
+      {/* Terminal Content */}
+      <div className="flex flex-col gap-5 p-6 font-mono text-[13px] md:text-sm">
+        {/* Command 1: whoami */}
+        <div className="space-y-1">
+          <div className="flex items-center gap-2 text-coffee-light">
+            <span className="text-[#27C93F] font-bold">➜</span>
+            <span className="text-[#3b8eea] font-medium">~</span>
+            <span>whoami</span>
+          </div>
+          <div className="pl-[26px] text-coffee-rich">
+            <span className="text-yellow-pastel font-extrabold text-base">{name}</span>
+            <span className="text-coffee-warm ml-2 text-xs uppercase tracking-widest font-semibold border border-coffee-warm/30 rounded-md px-1.5 py-0.5 opacity-80">
+              {role}
+            </span>
+          </div>
+        </div>
 
-      <div className="mt-auto flex items-center gap-2 text-xs font-bold text-coffee-medium transition-colors group-hover:text-yellow-pastel">
-        <LinkedInIcon />
-        LinkedIn
+        {/* Command 2: cat bio.txt */}
+        <div className="space-y-1">
+          <div className="flex items-center gap-2 text-coffee-light">
+            <span className="text-[#27C93F] font-bold">➜</span>
+            <span className="text-[#3b8eea] font-medium">~</span>
+            <span>cat bio.txt</span>
+          </div>
+          <div className="pl-[26px] leading-relaxed text-coffee-warm group-hover:text-coffee-light transition-colors duration-300">
+            {bio}
+          </div>
+        </div>
+
+        {/* Idle prompt */}
+        <div className="flex items-center gap-2 text-coffee-light mt-2">
+          <span className="text-[#27C93F] font-bold">➜</span>
+          <span className="text-[#3b8eea] font-medium">~</span>
+          <span className="w-2.5 h-4 bg-yellow-pastel/80 animate-pulse mt-0.5 rounded-sm" />
+        </div>
       </div>
     </a>
   );
 }
 
-function LinkedInIcon() {
+function LinkedInIcon({ size = 16 }: { size?: number }) {
   return (
     <svg
-      width="16"
-      height="16"
+      width={size}
+      height={size}
       viewBox="0 0 24 24"
       fill="currentColor"
     >

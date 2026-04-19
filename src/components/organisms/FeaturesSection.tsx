@@ -5,6 +5,24 @@ import { FeatureCard } from "@/components/molecules";
 import { useLang, translations } from "@/i18n";
 import { useScrollReveal } from "@/hooks";
 
+import { 
+  Handshake, 
+  Rocket, 
+  Users, 
+  PartyPopper, 
+  Lightbulb, 
+  Zap 
+} from 'lucide-react';
+
+const iconMapping: Record<string, React.ElementType> = {
+  "🤝": Handshake,
+  "🚀": Rocket,
+  "👋": Users,
+  "🎉": PartyPopper,
+  "💡": Lightbulb,
+  "⚡": Zap,
+};
+
 export function FeaturesSection() {
   const { lang } = useLang();
   const t = translations.features;
@@ -34,15 +52,19 @@ export function FeaturesSection() {
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {t.items.map((feature, i) => (
-            <FeatureCard
-              key={feature.title[lang]}
-              icon={feature.icon}
-              title={feature.title[lang]}
-              description={feature.description[lang]}
-              index={i}
-            />
-          ))}
+          {t.items.map((feature, i) => {
+            const IconComponent = iconMapping[feature.icon] || Handshake;
+
+            return (
+              <FeatureCard
+                key={feature.title[lang]}
+                icon={<IconComponent size={32} color="currentColor" strokeWidth={1.5} />}
+                title={feature.title[lang]}
+                description={feature.description[lang]}
+                index={i}
+              />
+            );
+          })}
         </div>
       </div>
     </section>
